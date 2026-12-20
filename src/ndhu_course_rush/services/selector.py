@@ -15,6 +15,9 @@ from ndhu_course_rush.services.parser import parse_markdown_priorities
 
 logger = logging.getLogger(__name__)
 
+MOUSE_AIM_DELAY_RANGE: tuple[float, float] = (0.08, 0.18)
+BETWEEN_COURSE_DELAY_RANGE: tuple[float, float] = (0.30, 0.60)
+
 
 def resolve_priority_map(
     choice: str,
@@ -78,6 +81,7 @@ def _click_course_action(row: Locator, alert_box: dict[str, Any], page: Page) ->
     action_btn = first_cell.locator("button, input[type='button'], input[type='submit'], a").first
     try:
         action_btn.wait_for(state="visible", timeout=500)
+        time.sleep(random.uniform(*MOUSE_AIM_DELAY_RANGE))
         alert_box["text"] = None
         action_btn.click()
         _dismiss_action_dialog(page, alert_box)
@@ -117,10 +121,10 @@ def execute_course_selection(
         if i < 0 or i >= row_count:
             logger.warning("[#%d] Index %d out of bounds, skipping", priority, i)
             continue
-        current_row = page.locator("#ContentPlaceHolder1_grd_subjs tr:has(td)").nth(i)
+        current_row = page.locator("#ContentPlaceHolder1_grd_subjs tr:has(td:nth-child(2) a)").nth(i)
         logger.info("[#%d] Clicking selection button for course index %d", priority, i)
         _click_course_action(current_row, alert_box, page)
-        human_delay = random.uniform(0.08, 0.20)
+        human_delay = random.uniform(*BETWEEN_COURSE_DELAY_RANGE)
         time.sleep(human_delay)
 
     return True

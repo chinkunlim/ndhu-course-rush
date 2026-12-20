@@ -16,6 +16,9 @@ from ndhu_course_rush.domain.models import Course
 
 logger = logging.getLogger(__name__)
 
+COURSE_ROW_INNER_SELECTOR = "tr:has(td:nth-child(2) a)"
+COURSE_ROW_SELECTOR = f"#ContentPlaceHolder1_grd_subjs {COURSE_ROW_INNER_SELECTOR}"
+
 
 def _poll_alert_message(alert_box: dict[str, Any]) -> str | None:
     """Wait briefly for native dialog text.
@@ -84,7 +87,7 @@ def _parse_row(page: Page, index: int, alert_box: dict[str, Any]) -> Course:
     Returns:
         Populated Course object.
     """
-    row = page.locator("#ContentPlaceHolder1_grd_subjs tr:has(td)").nth(index)
+    row = page.locator(COURSE_ROW_SELECTOR).nth(index)
     code_el = row.locator("td:nth-child(2) a")
     name_el = row.locator("td:nth-child(3)")
     limit_el = row.locator("td:nth-child(10)")
@@ -133,18 +136,23 @@ def query_and_parse_courses(
     logger.info("Starting course query on NDHU portal")
     query_btn = page.locator("#ContentPlaceHolder1_Button7")
     query_btn.wait_for(state="visible", timeout=5000)
-    query_btn.click()
+    with page.expect_response(
+        lambda resp: "course_sele.aspx" in resp.url and resp.request.method == "POST",
+        timeout=15000,
+    ):
+        query_btn.click()
 
     page.wait_for_load_state("networkidle")
     table = page.locator("#ContentPlaceHolder1_grd_subjs")
     table.wait_for(state="visible", timeout=10000)
 
+    course_rows = table.locator(COURSE_ROW_INNER_SELECTOR)
     try:
-        table.locator("tr:has(td)").first.wait_for(state="visible", timeout=5000)
+        course_rows.first.wait_for(state="visible", timeout=5000)
     except PlaywrightTimeoutError:
         pass
 
-    row_count = table.locator("tr:has(td)").count()
+    row_count = course_rows.count()
     logger.info("Course table loaded with %d rows", row_count)
 
     courses = [_parse_row(page, i, alert_box) for i in range(row_count)]
@@ -152,11 +160,33 @@ def query_and_parse_courses(
     return courses
 
 
-def _format_markdown_row(item: Any) -> str:
+def _read_existing_priorities_by_code(filename: str) -> dict[str, str]:
+    """Read existing priority numbers keyed by course code from markdown file.
+
+    Args:
+        filename: Existing markdown file path.
+
+    Returns:
+        Mapping from course code to priority string.
+    """
+    path = Path(filename)
+    if not path.is_file():
+        return {}
+
+    priorities: dict[str, str] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        match = re.match(r"^\|\s*(\d+)\s*\|\s*\*\*\d+\*\*\s*\|\s*`([^`]+)`\s*\|", line.strip())
+        if match:
+            priorities[match.group(2).strip()] = match.group(1).strip()
+    return priorities
+
+
+def _format_markdown_row(item: Any, existing_priorities: dict[str, str] | None = None) -> str:
     """Format one course record into a markdown table row.
 
     Args:
         item: Course model or dictionary containing course fields.
+        existing_priorities: Optional mapping from course code to saved priority.
 
     Returns:
         Markdown table row string.
@@ -167,7 +197,8 @@ def _format_markdown_row(item: Any) -> str:
     enrolled = getattr(item, "enrolled", item["enrolled"] if isinstance(item, dict) else 0)
     remaining = getattr(item, "remaining", item["remaining"] if isinstance(item, dict) else 0)
     name = getattr(item, "name", item["name"] if isinstance(item, dict) else "")
-    return f"|  | **{idx}** | `{code}` | {limit} | {enrolled} | **{remaining}** | {name} |\n"
+    priority = (existing_priorities or {}).get(str(code), "")
+    return f"| {priority} | **{idx}** | `{code}` | {limit} | {enrolled} | **{remaining}** | {name} |\n"
 
 
 def write_courses_markdown(
@@ -180,6 +211,7 @@ def write_courses_markdown(
         courses: Sequence of Course models or dictionaries.
         filename: Destination markdown file path.
     """
+    existing_priorities = _read_existing_priorities_by_code(filename)
     usage_note = (
         "> 數字越小代表越優先搶，不想選的課程請保持空白即可。"
         "排好後記得存檔，然後在終端機輸入 `2` 載入此設定。\n\n"
@@ -191,7 +223,7 @@ def write_courses_markdown(
         "| 搶課順序 | 原編號 | 課程代碼 | 限修人數 | 已選人數 | 剩餘空位 | 課程名稱 |\n",
         "| :---: | :---: | :--- | :---: | :---: | :---: | :--- |\n",
     ]
-    lines.extend(_format_markdown_row(c) for c in courses)
+    lines.extend(_format_markdown_row(c, existing_priorities) for c in courses)
     content = "".join(lines)
     try:
         Path(filename).write_text(content, encoding="utf-8")

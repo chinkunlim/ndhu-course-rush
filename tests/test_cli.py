@@ -6,10 +6,17 @@ import io
 import os
 import unittest
 from contextlib import redirect_stdout
+from datetime import datetime
 from unittest import mock
 
 from ndhu_course_rush.config.settings import AppConfig
-from ndhu_course_rush.entrypoints.cli import _validate_credentials, build_parser, main
+from ndhu_course_rush.entrypoints.cli import (
+    _parse_start_time,
+    _validate_credentials,
+    _wait_until_target_time,
+    build_parser,
+    main,
+)
 
 
 class CliEntrypointTest(unittest.TestCase):
@@ -23,6 +30,36 @@ class CliEntrypointTest(unittest.TestCase):
         self.assertFalse(args.query_only)
         self.assertFalse(args.non_interactive)
         self.assertEqual(args.md_file, "courses_info.md")
+        self.assertIsNone(args.start_at)
+
+    def test_build_parser_start_at(self) -> None:
+        """Parser accepts --start-at argument."""
+        parser = build_parser()
+        args = parser.parse_args(["--start-at", "12:30:00"])
+        self.assertEqual(args.start_at, "12:30:00")
+
+    def test_parse_start_time_formats(self) -> None:
+        """_parse_start_time parses HH:MM and HH:MM:SS for today's date."""
+        now = datetime(2026, 12, 16, 12, 25, 0)
+        self.assertEqual(_parse_start_time("12:30", now=now), datetime(2026, 12, 16, 12, 30, 0))
+        self.assertEqual(_parse_start_time("12:30:05", now=now), datetime(2026, 12, 16, 12, 30, 5))
+        with self.assertRaises(ValueError):
+            _parse_start_time("invalid", now=now)
+
+    def test_wait_until_target_time_sleeps_until_deadline(self) -> None:
+        """_wait_until_target_time sleeps until target time is reached."""
+        t0 = datetime(2026, 12, 16, 12, 29, 58)
+        t1 = datetime(2026, 12, 16, 12, 30, 0)
+        target = datetime(2026, 12, 16, 12, 30, 0)
+        out = io.StringIO()
+        with (
+            mock.patch("ndhu_course_rush.entrypoints.cli._current_time", side_effect=[t0, t0, t1]),
+            mock.patch("ndhu_course_rush.entrypoints.cli.time.sleep") as mock_sleep,
+            redirect_stdout(out),
+        ):
+            _wait_until_target_time(target)
+        mock_sleep.assert_called_once()
+        self.assertIn("12:30:00", out.getvalue())
 
     def test_validate_credentials_missing(self) -> None:
         """Missing credentials returns False."""

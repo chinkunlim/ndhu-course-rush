@@ -112,6 +112,8 @@ ndhu-course-rush/
 │   │   ├── 003-missing-buttons-in-offpeak.md
 │   │   ├── 004-terminal-print-latency.md
 │   │   ├── 005-playwright-shutdown-cleanup.md
+│   │   ├── 006-login-button-visibility.md
+│   │   ├── 007-pre-schedule-postback-race.md
 │   │   ├── _TEMPLATE.md                    # 已知問題範本 (tracker_cli 會套用)
 │   │   └── KNOWN_ISSUES.md                 # 已知問題總表 (🔴/🟡/🟢)
 │   ├── migration/                          # [遷移紀錄] 舊專案搬移清單、批次與完成標準
@@ -183,6 +185,7 @@ ndhu-course-rush/
 │       └── __init__.py
 ├── tests/                                  # 【測試層】單元與整合測試
 │   ├── __init__.py
+│   ├── test_auth.py
 │   ├── test_cli.py
 │   ├── test_config.py
 │   └── test_parser.py

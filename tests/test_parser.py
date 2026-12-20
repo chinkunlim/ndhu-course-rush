@@ -5,8 +5,13 @@ from __future__ import annotations
 import os
 import tempfile
 import unittest
+from unittest import mock
 
-from ndhu_course_rush.services.parser import parse_markdown_priorities, write_courses_markdown
+from ndhu_course_rush.services.parser import (
+    parse_markdown_priorities,
+    query_and_parse_courses,
+    write_courses_markdown,
+)
 
 SAMPLE_MD = """# 預排課程與人數清單
 
@@ -63,6 +68,63 @@ class ParserTest(unittest.TestCase):
             self.assertIn("TEST_101", content)
             self.assertIn("測試課程", content)
             self.assertIn("搶課順序", content)
+        finally:
+            if os.path.exists(tmp_name):
+                os.remove(tmp_name)
+
+    def test_write_courses_markdown_preserves_existing_priorities(self) -> None:
+        """Verify existing course priorities are preserved when markdown is regenerated."""
+        dummy_data = [
+            {
+                "index": 0,
+                "code": "TEST_101",
+                "name": "測試課程",
+                "limit": 50,
+                "enrolled": 25,
+                "remaining": 25,
+            }
+        ]
+        with tempfile.NamedTemporaryFile("w+", encoding="utf-8", delete=False) as f:
+            f.write(
+                "| 搶課順序 | 原編號 | 課程代碼 | 限修人數 | 已選人數 | 剩餘空位 | 課程名稱 |\n"
+                "| :---: | :---: | :--- | :---: | :---: | :---: | :--- |\n"
+                "| 2 | **0** | `TEST_101` | 50 | 20 | **30** | 測試課程 |\n"
+            )
+            tmp_name = f.name
+
+        try:
+            write_courses_markdown(dummy_data, tmp_name)
+            priorities = parse_markdown_priorities(tmp_name)
+            self.assertEqual(priorities, [{"priority": 2, "index": 0}])
+        finally:
+            if os.path.exists(tmp_name):
+                os.remove(tmp_name)
+
+    def test_query_and_parse_courses_waits_for_postback_and_course_rows(self) -> None:
+        """Verify query_and_parse_courses waits for POST response and queries course rows."""
+        page = mock.MagicMock()
+        table = mock.MagicMock()
+        row_locator = mock.MagicMock()
+        row_locator.count.return_value = 0
+
+        def route_locator(selector: str) -> mock.MagicMock:
+            if selector == "#ContentPlaceHolder1_grd_subjs":
+                return table
+            if selector == "#ContentPlaceHolder1_grd_subjs tr:has(td:nth-child(2) a)":
+                return row_locator
+            return mock.MagicMock()
+
+        page.locator.side_effect = route_locator
+        table.locator.return_value = row_locator
+
+        with tempfile.NamedTemporaryFile("w+", encoding="utf-8", delete=False) as f:
+            tmp_name = f.name
+
+        try:
+            courses = query_and_parse_courses(page, {"text": None}, md_filename=tmp_name)
+            self.assertEqual(courses, [])
+            page.expect_response.assert_called_once()
+            table.locator.assert_called_with("tr:has(td:nth-child(2) a)")
         finally:
             if os.path.exists(tmp_name):
                 os.remove(tmp_name)

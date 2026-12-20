@@ -10,6 +10,9 @@ All notable changes to **ndhu-course-rush** are documented here
 - refactor(services): modernize course automation services and domain models (by `@Antigravity`)
 - refactor(entrypoints): integrate course rush CLI and root runner (by `@Antigravity`)
 
+### Fixed
+- fix(rush): support visible login button, postback wait, priority preservation, and --start-at (by `@Antigravity`)
+
 ### Documentation
 - docs(migration): migrate architecture, ADRs, known issues, specs, and README (by `@Antigravity`)
 
