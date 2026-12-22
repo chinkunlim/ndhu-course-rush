@@ -7,7 +7,7 @@
 
 | 編號 | 類別 | 項目 | 狀態 | 來源 | 備註 |
 |---|---|---|---|---|---|
-| R-01 | 維運 | 更新到 v3.14.1 後 agentctl check 未通過（專案自己的程式）：code-review-guard：================================================================ | 待辦 | update_all v3.14.1 | |
+| R-01 | 維運 | 更新到 v3.14.1 後 agentctl check 未通過（專案自己的程式）：code-review-guard：🚨 [CRITICAL] src/ndhu_course_rush/entrypoints/cli.py:L82 ➔ [Except] 空的 except（只有 pass）：至少用 logger.warning 記錄原因。 [RULE-SEC-007]（共 8 項） | 待辦 | update_all v3.14.1 | |
 
 ## 待辦（#NN）
 
