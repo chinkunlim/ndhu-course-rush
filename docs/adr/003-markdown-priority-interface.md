@@ -25,3 +25,7 @@
 
 - 零學習成本，表格視覺化極佳。
 - 資料留底於本機，選課前可反覆推敲最佳志願序。
+
+## 相關文件
+
+- [SPEC-001](../specs/001-course-selection-automation.md)

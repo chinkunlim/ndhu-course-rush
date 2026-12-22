@@ -5,10 +5,7 @@
 <!-- LIVE_STATE_START -->
 ## 📊 即時狀態看板 (Live Snapshot)
 
-- **最後更新時間**: `2026-10-21 17:45 UTC`
-- **最近操作 Agent**: `Antigravity`
-- **目前 Git 分支**: `main`
-- **最新 Git Commit**: `94597b2 chore(tooling): update tooling tooling and config (TASK-001, TASK-002, TASK-003, TASK-007) [agent:Antigravity]`
+> 分支與最新 commit 不寫在這裡（每次 commit 都會變，平行工作會衝突；SPEC-008 R6），請執行 `agentctl status`。
 
 ### 🎯 進行中 / 待接手任務 (Active & Handed-Off Tasks)
 

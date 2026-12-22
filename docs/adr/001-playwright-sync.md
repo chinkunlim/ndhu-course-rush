@@ -26,3 +26,7 @@ Selenium 在處理突然彈出的 native alert 與非同步 AJAX 表格載入時
 
 - 徹底免除 chromedriver 版本不一致困擾。
 - 原生 alert 攔截成功率達到 100%。
+
+## 相關文件
+
+- [SPEC-001](../specs/001-course-selection-automation.md)

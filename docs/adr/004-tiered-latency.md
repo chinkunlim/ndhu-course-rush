@@ -25,3 +25,7 @@
 ## 4. 影響與代價
 
 - 搶課速度達到秒級加選，同時保持連線協議之穩定性。
+
+## 相關文件
+
+- [SPEC-001](../specs/001-course-selection-automation.md)
