@@ -9,9 +9,9 @@
 
 auth.py 寫死點擊 #ContentPlaceHolder1_BtnLoginNew 導致登入逾時失敗
 
-- **錯誤訊息**：TODO（貼上完整訊息或 log 片段）
-- **重現步驟**：TODO
-- **影響範圍**：TODO
+- **錯誤訊息**：`playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded. waiting for locator("#ContentPlaceHolder1_BtnLoginNew") ... element is not visible`
+- **重現步驟**：於大三初選期間（2026-12-16）執行 `uv run ndhu-course-rush --query-only --headless --non-interactive` 登入 `course_sele.aspx`。
+- **影響範圍**：`src/ndhu_course_rush/services/auth.py` 的 `perform_login()` 無法登入選課系統。
 
 ## 2. 根本原因
 
@@ -23,4 +23,5 @@ auth.py 寫死點擊 #ContentPlaceHolder1_BtnLoginNew 導致登入逾時失敗
 
 ## 4. 防回歸
 
-TODO: 對應的測試檔與測試名稱，確保不會再發生。
+- 測試檔：[tests/test_auth.py](../../tests/test_auth.py)
+- 測試案例：`AuthServiceTest.test_perform_login_uses_visible_btn_login_when_btn_login_new_hidden`、`test_perform_login_uses_btn_login_new_when_visible`、`test_perform_login_raises_when_no_login_button_visible`

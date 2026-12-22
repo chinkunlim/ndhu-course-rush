@@ -72,10 +72,10 @@ def create_browser_session(
             logger.info("Closing browser session")
             try:
                 page.remove_listener("dialog", dialog_handler)
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("Failed to remove dialog listener during cleanup: %s", exc)
             try:
                 context.close()
                 browser.close()
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("Failed to close browser context cleanly: %s", exc)

@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import logging
 import os
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 
 def _parse_key_value_file(path_str: str) -> dict[str, str]:
@@ -25,7 +28,8 @@ def _parse_key_value_file(path_str: str) -> dict[str, str]:
             if "=" in stripped and not stripped.startswith("#"):
                 key, _, value = stripped.partition("=")
                 results[key.strip()] = value.strip().strip("\"'")
-    except Exception:
+    except Exception as exc:
+        logger.warning("Failed to parse key-value file %s: %s", path_str, exc)
         return {}
     return results
 

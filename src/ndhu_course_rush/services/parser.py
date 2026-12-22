@@ -53,8 +53,8 @@ def _dismiss_jquery_dialog(page: Page) -> str:
             ok_btn = page.locator(".ui-dialog:visible .ui-dialog-buttonset button").first
             ok_btn.click()
             return text
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("No visible jQuery dialog found: %s", exc)
     return "未知"
 
 
@@ -149,8 +149,8 @@ def query_and_parse_courses(
     course_rows = table.locator(COURSE_ROW_INNER_SELECTOR)
     try:
         course_rows.first.wait_for(state="visible", timeout=5000)
-    except PlaywrightTimeoutError:
-        pass
+    except PlaywrightTimeoutError as exc:
+        logger.debug("No course rows became visible within timeout: %s", exc)
 
     row_count = course_rows.count()
     logger.info("Course table loaded with %d rows", row_count)

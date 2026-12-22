@@ -15,3 +15,68 @@
 ### [2026-10-21 17:00 UTC] 建立任務 `TASK-003`: 遷移批次 3：services 層（業務流程） (by `system`)
 - **狀態**: `open`
 - **相關範圍**: `src/ndhu_course_rush/services/, legacy`
+
+### [2026-10-21 17:26 UTC] 完成任務 `TASK-007` — 遷移批次 7：其他（資料、資源、需人工判斷） (by `Antigravity`)
+- **狀態**: ✅ 已完成 (`done`)
+- **完成摘要**: 完成遷移批次 7，移轉 LICENSE、更新 launch.json，清理舊專案 legacy 目錄
+
+### [2026-10-21 17:25 UTC] 認領任務 `TASK-007` (遷移批次 7：其他（資料、資源、需人工判斷）) (by `Antigravity`)
+- **相關範圍**: `docs/standards/PROJECT_RULES.md, legacy`
+
+### [2026-10-21 17:25 UTC] 完成任務 `TASK-006` — 遷移批次 6：文件（README、規格、決策、已知問題） (by `Antigravity`)
+- **狀態**: ✅ 已完成 (`done`)
+- **完成摘要**: 搬移並整理全套工程文件（README、7 項 ADR、5 項已知問題、SPEC-001、專案專屬規則與架構循序圖）
+
+### [2026-10-21 17:20 UTC] 認領任務 `TASK-006` (遷移批次 6：文件（README、規格、決策、已知問題）) (by `Antigravity`)
+- **相關範圍**: `docs/PROMPT_TEMPLATES.md, docs/adr/, docs/architecture/ARCHITECTURE.md, docs/known-issues/, docs/specs/, docs/standards/PROJECT_RULES.md, evals/EVALS.md, legacy`
+
+### [2026-10-21 17:20 UTC] 完成任務 `TASK-005` — 遷移批次 5：測試 (by `Antigravity`)
+- **狀態**: ✅ 已完成 (`done`)
+- **完成摘要**: 搬移並重構測試套件（test_config.py、test_parser.py、test_cli.py），10 項測試全數通過
+
+### [2026-10-21 17:19 UTC] 認領任務 `TASK-005` (遷移批次 5：測試) (by `Antigravity`)
+- **相關範圍**: `tests/, legacy`
+
+### [2026-10-21 17:19 UTC] 完成任務 `TASK-004` — 遷移批次 4：entrypoints 層（CLI、HTTP、排程入口） (by `Antigravity`)
+- **狀態**: ✅ 已完成 (`done`)
+- **完成摘要**: 搬移並重構 entrypoints 層（cli.py 與 main.py），移除範例 greeting 程式
+
+### [2026-10-21 17:17 UTC] 認領任務 `TASK-004` (遷移批次 4：entrypoints 層（CLI、HTTP、排程入口）) (by `Antigravity`)
+- **相關範圍**: `src/ndhu_course_rush/entrypoints/, legacy`
+
+### [2026-10-21 17:16 UTC] 完成任務 `TASK-003` — 遷移批次 3：services 層（業務流程） (by `Antigravity`)
+- **狀態**: ✅ 已完成 (`done`)
+- **完成摘要**: 搬移並重構 services 層與 domain 模型，符合分層、型別、註解與日誌規範
+
+### [2026-10-21 17:12 UTC] 認領任務 `TASK-003` (遷移批次 3：services 層（業務流程）) (by `Antigravity`)
+- **相關範圍**: `src/ndhu_course_rush/services/, legacy`
+
+### [2026-10-21 17:12 UTC] 完成任務 `TASK-002` — 遷移批次 2：config 層（設定、環境變數讀取） (by `Antigravity`)
+- **狀態**: ✅ 已完成 (`done`)
+- **完成摘要**: 搬移並整理 config 層，支援 AppConfig 與 legacy config 讀取
+
+### [2026-10-21 17:10 UTC] 認領任務 `TASK-002` (遷移批次 2：config 層（設定、環境變數讀取）) (by `Antigravity`)
+- **相關範圍**: `src/ndhu_course_rush/config/, legacy`
+
+### [2026-10-21 17:10 UTC] 完成任務 `TASK-001` — 遷移批次 1：依賴與設定檔轉換（uv / pnpm / .env.example / Brewfile） (by `Antigravity`)
+- **狀態**: ✅ 已完成 (`done`)
+- **完成摘要**: 轉換依賴至 pyproject.toml、補充 .env.example 與 .gitignore，移除舊依賴與設定檔
+
+### [2026-10-21 17:07 UTC] 認領任務 `TASK-001` (遷移批次 1：依賴與設定檔轉換（uv / pnpm / .env.example / Brewfile）) (by `Antigravity`)
+- **相關範圍**: `legacy, legacy`
+
+### [2026-10-21 17:00 UTC] 建立任務 `TASK-007`: 遷移批次 7：其他（資料、資源、需人工判斷） (by `system`)
+- **狀態**: `open`
+- **相關範圍**: `docs/standards/PROJECT_RULES.md, legacy`
+
+### [2026-10-21 17:00 UTC] 建立任務 `TASK-006`: 遷移批次 6：文件（README、規格、決策、已知問題） (by `system`)
+- **狀態**: `open`
+- **相關範圍**: `docs/PROMPT_TEMPLATES.md, docs/adr/, docs/architecture/ARCHITECTURE.md, docs/known-issues/, docs/specs/, docs/standards/PROJECT_RULES.md, evals/EVALS.md, legacy`
+
+### [2026-10-21 17:00 UTC] 建立任務 `TASK-005`: 遷移批次 5：測試 (by `system`)
+- **狀態**: `open`
+- **相關範圍**: `tests/, legacy`
+
+### [2026-10-21 17:00 UTC] 建立任務 `TASK-004`: 遷移批次 4：entrypoints 層（CLI、HTTP、排程入口） (by `system`)
+- **狀態**: `open`
+- **相關範圍**: `src/ndhu_course_rush/entrypoints/, legacy`

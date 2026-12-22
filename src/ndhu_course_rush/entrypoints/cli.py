@@ -80,6 +80,7 @@ def _parse_start_time(raw: str, now: datetime | None = None) -> datetime:
             parsed = datetime.strptime(text, fmt)
             return ref.replace(hour=parsed.hour, minute=parsed.minute, second=parsed.second, microsecond=0)
         except ValueError:
+            logger.debug("Time format %s did not match %s", fmt, text)
             continue
     raise ValueError(f"Invalid --start-at time '{raw}'; expected HH:MM or HH:MM:SS")
 
@@ -208,6 +209,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             start_target = _parse_start_time(args.start_at)
         except ValueError as exc:
+            logger.warning("Invalid --start-at argument: %s", exc)
             print(f"❌ 錯誤：{exc}")
             return 1
 

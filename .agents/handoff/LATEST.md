@@ -15,6 +15,14 @@
 
 ## 📜 交接與活動時間軸 (Handoff & Activity Timeline)
 
+### [2026-12-22 18:26 UTC] Session Closeout (結束對話收尾) (by `Antigravity`)
+- **檢查結果**: 測試與 Code Review Guard 通過
+- **目標**: 實機驗證東華選課系統並修復登入按鈕切換、PostBack 競爭條件、志願序保留與定時開搶，完成 9 門課端對端實戰選課
+- **錯誤與根因**: ISSUE-006: BtnLoginNew 隱藏導致登入逾時 → 改為偵測可見登入按鈕; ISSUE-007: 未等待 AJAX PostBack 且 tr:has(td) 誤含表頭列 → 改用 expect_response 與 tr:has(td:nth-child(2) a)
+- **下一步**: 9 門預排課程已全數加選成功；下次選課或加退選階段前執行 uv sync 與 --query-only 確認課表即可
+- **交接備註**: 已完成 2026-12-16 12:30:00 實機選課驗證（9 門全數加選成功），所有修正與文件已同步至 GitHub
+- **本機對話紀錄**: `.agents/conversations/2026-12-23-0226-Antigravity-summary.md`（只在這台電腦）
+
 ### [2026-10-21 17:45 UTC] Session Closeout (結束對話收尾) (by `Antigravity`)
 - **檢查結果**: 測試與 Code Review Guard 通過
 - **目標**: 全面檢核並更新所有 Markdown 文件、移轉帳密憑證至 .env 並標註實機選課測試狀態
@@ -30,68 +38,3 @@
 - **下一步**: 專案遷移與驗收已 100% 完成，所有功能測試通過，可進行後續功能擴充或設定本機選課帳密演練
 - **交接備註**: 舊專案遷移已圓滿完成，可直接使用 uv run ndhu-course-rush 執行
 - **本機對話紀錄**: `.agents/conversations/2026-10-22-0143-Antigravity-summary.md`（只在這台電腦）
-
-### [2026-10-21 17:26 UTC] 完成任務 `TASK-007` — 遷移批次 7：其他（資料、資源、需人工判斷） (by `Antigravity`)
-- **狀態**: ✅ 已完成 (`done`)
-- **完成摘要**: 完成遷移批次 7，移轉 LICENSE、更新 launch.json，清理舊專案 legacy 目錄
-
-### [2026-10-21 17:25 UTC] 認領任務 `TASK-007` (遷移批次 7：其他（資料、資源、需人工判斷）) (by `Antigravity`)
-- **相關範圍**: `docs/standards/PROJECT_RULES.md, legacy`
-
-### [2026-10-21 17:25 UTC] 完成任務 `TASK-006` — 遷移批次 6：文件（README、規格、決策、已知問題） (by `Antigravity`)
-- **狀態**: ✅ 已完成 (`done`)
-- **完成摘要**: 搬移並整理全套工程文件（README、7 項 ADR、5 項已知問題、SPEC-001、專案專屬規則與架構循序圖）
-
-### [2026-10-21 17:20 UTC] 認領任務 `TASK-006` (遷移批次 6：文件（README、規格、決策、已知問題）) (by `Antigravity`)
-- **相關範圍**: `docs/PROMPT_TEMPLATES.md, docs/adr/, docs/architecture/ARCHITECTURE.md, docs/known-issues/, docs/specs/, docs/standards/PROJECT_RULES.md, evals/EVALS.md, legacy`
-
-### [2026-10-21 17:20 UTC] 完成任務 `TASK-005` — 遷移批次 5：測試 (by `Antigravity`)
-- **狀態**: ✅ 已完成 (`done`)
-- **完成摘要**: 搬移並重構測試套件（test_config.py、test_parser.py、test_cli.py），10 項測試全數通過
-
-### [2026-10-21 17:19 UTC] 認領任務 `TASK-005` (遷移批次 5：測試) (by `Antigravity`)
-- **相關範圍**: `tests/, legacy`
-
-### [2026-10-21 17:19 UTC] 完成任務 `TASK-004` — 遷移批次 4：entrypoints 層（CLI、HTTP、排程入口） (by `Antigravity`)
-- **狀態**: ✅ 已完成 (`done`)
-- **完成摘要**: 搬移並重構 entrypoints 層（cli.py 與 main.py），移除範例 greeting 程式
-
-### [2026-10-21 17:17 UTC] 認領任務 `TASK-004` (遷移批次 4：entrypoints 層（CLI、HTTP、排程入口）) (by `Antigravity`)
-- **相關範圍**: `src/ndhu_course_rush/entrypoints/, legacy`
-
-### [2026-10-21 17:16 UTC] 完成任務 `TASK-003` — 遷移批次 3：services 層（業務流程） (by `Antigravity`)
-- **狀態**: ✅ 已完成 (`done`)
-- **完成摘要**: 搬移並重構 services 層與 domain 模型，符合分層、型別、註解與日誌規範
-
-### [2026-10-21 17:12 UTC] 認領任務 `TASK-003` (遷移批次 3：services 層（業務流程）) (by `Antigravity`)
-- **相關範圍**: `src/ndhu_course_rush/services/, legacy`
-
-### [2026-10-21 17:12 UTC] 完成任務 `TASK-002` — 遷移批次 2：config 層（設定、環境變數讀取） (by `Antigravity`)
-- **狀態**: ✅ 已完成 (`done`)
-- **完成摘要**: 搬移並整理 config 層，支援 AppConfig 與 legacy config 讀取
-
-### [2026-10-21 17:10 UTC] 認領任務 `TASK-002` (遷移批次 2：config 層（設定、環境變數讀取）) (by `Antigravity`)
-- **相關範圍**: `src/ndhu_course_rush/config/, legacy`
-
-### [2026-10-21 17:10 UTC] 完成任務 `TASK-001` — 遷移批次 1：依賴與設定檔轉換（uv / pnpm / .env.example / Brewfile） (by `Antigravity`)
-- **狀態**: ✅ 已完成 (`done`)
-- **完成摘要**: 轉換依賴至 pyproject.toml、補充 .env.example 與 .gitignore，移除舊依賴與設定檔
-
-### [2026-10-21 17:07 UTC] 認領任務 `TASK-001` (遷移批次 1：依賴與設定檔轉換（uv / pnpm / .env.example / Brewfile）) (by `Antigravity`)
-- **相關範圍**: `legacy, legacy`
-
-### [2026-10-21 17:00 UTC] 建立任務 `TASK-007`: 遷移批次 7：其他（資料、資源、需人工判斷） (by `system`)
-- **狀態**: `open`
-- **相關範圍**: `docs/standards/PROJECT_RULES.md, legacy`
-
-### [2026-10-21 17:00 UTC] 建立任務 `TASK-006`: 遷移批次 6：文件（README、規格、決策、已知問題） (by `system`)
-- **狀態**: `open`
-- **相關範圍**: `docs/PROMPT_TEMPLATES.md, docs/adr/, docs/architecture/ARCHITECTURE.md, docs/known-issues/, docs/specs/, docs/standards/PROJECT_RULES.md, evals/EVALS.md, legacy`
-
-### [2026-10-21 17:00 UTC] 建立任務 `TASK-005`: 遷移批次 5：測試 (by `system`)
-- **狀態**: `open`
-- **相關範圍**: `tests/, legacy`
-
-### [2026-10-21 17:00 UTC] 建立任務 `TASK-004`: 遷移批次 4：entrypoints 層（CLI、HTTP、排程入口） (by `system`)
-- **狀態**: `open`
-- **相關範圍**: `src/ndhu_course_rush/entrypoints/, legacy`

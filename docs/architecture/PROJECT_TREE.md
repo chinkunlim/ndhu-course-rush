@@ -179,6 +179,9 @@ ndhu-course-rush/
 │   ├── architecture/                       # [系統架構與資料模型]
 │   │   ├── ARCHITECTURE.md                 # 系統架構總覽 (手動) 與自動報告索引
 │   │   └── PROJECT_TREE.md                 # 完整檔案結構樹 (自動產生)
+│   ├── history/
+│   │   ├── 2026-12-23-0226-Antigravity.md
+│   │   └── INDEX.md
 │   ├── known-issues/                       # [已知問題庫] 一問題一檔案
 │   │   ├── 001-aspnet-postback-race-condition.md
 │   │   ├── 002-teaching-eval-modal-dismissal.md

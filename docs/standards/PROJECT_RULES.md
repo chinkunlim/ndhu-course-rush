@@ -32,3 +32,8 @@
 - 嚴禁在 `services` 或 `adapters` 層呼叫 `print()`；終端輸出僅限 `entrypoints`。
 - 嚴禁略過或寫死憑證資訊。
 - 嚴禁未經使用者同意執行 `git push`。
+
+## 使用者習慣（收工時記錄）
+
+> 收工時由 `agentctl closeout --habit project:...` 寫入；只適用本專案。
+- 搶課加選速度需模擬真人滑鼠點擊與鍵盤按 Enter 的節奏（出處：對話 2026-12-23 / .agents/conversations/2026-12-23-0226-Antigravity-summary.md）
