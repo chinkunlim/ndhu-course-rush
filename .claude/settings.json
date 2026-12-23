@@ -31,5 +31,22 @@
         ]
       }
     ]
+  },
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Read(.env.local)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/ndhu-course-rush/**)",
+      "Bash(sh)",
+      "Bash(bash)",
+      "Bash(sudo *)",
+      "Bash(pip install *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)"
+    ]
   }
 }
