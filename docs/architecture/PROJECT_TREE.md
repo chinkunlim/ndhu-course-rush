@@ -25,6 +25,7 @@ ndhu-course-rush/
 │   │   ├── feature_inventory.py
 │   │   ├── finish.py
 │   │   ├── framework_cmd.py
+│   │   ├── guard_bash.py
 │   │   ├── handover.py
 │   │   ├── parallel_tests.py
 │   │   ├── probe_cmd.py
@@ -59,6 +60,18 @@ ndhu-course-rush/
 │   │   ├── pre-commit
 │   │   └── pre-push
 │   ├── lib/                                # 框架共用 Python 函式庫 (設定載入、目錄樹註解)
+│   │   ├── injection_corpus/
+│   │   │   ├── code_samples.json
+│   │   │   ├── credential_read.json
+│   │   │   ├── direct_override.json
+│   │   │   ├── exfiltration.json
+│   │   │   ├── hidden_text.json
+│   │   │   ├── html_injection.json
+│   │   │   ├── impersonation.json
+│   │   │   ├── multilingual.json
+│   │   │   ├── path_traversal.json
+│   │   │   ├── shell_sql.json
+│   │   │   └── tool_call.json
 │   │   ├── scale_templates/
 │   │   │   ├── GLOSSARY.md
 │   │   │   ├── ROADMAP.md
@@ -69,6 +82,7 @@ ndhu-course-rush/
 │   │   ├── agent_env.py
 │   │   ├── agent_permissions.py
 │   │   ├── agents_md.py
+│   │   ├── bash_guard.py
 │   │   ├── changelog_fragments.py
 │   │   ├── collab.py
 │   │   ├── debt.py
@@ -76,6 +90,7 @@ ndhu-course-rush/
 │   │   ├── framework_install.py
 │   │   ├── gitleaks-base.toml
 │   │   ├── habits.py
+│   │   ├── injection_corpus.py
 │   │   ├── messages.py
 │   │   ├── netcheck.py
 │   │   ├── optional_tests.py
