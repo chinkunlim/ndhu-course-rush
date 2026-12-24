@@ -27,6 +27,7 @@ ndhu-course-rush/
 │   │   ├── framework_cmd.py
 │   │   ├── guard_bash.py
 │   │   ├── handover.py
+│   │   ├── module_map.py
 │   │   ├── parallel_tests.py
 │   │   ├── probe_cmd.py
 │   │   ├── push_scan.py
@@ -37,6 +38,7 @@ ndhu-course-rush/
 │   │   ├── runs_cmd.py
 │   │   ├── scale_cmd.py
 │   │   ├── scan_compliance.py
+│   │   ├── secrets_cmd.py
 │   │   ├── security_check.py
 │   │   ├── setup_env.py
 │   │   ├── skill_cmd.py
@@ -80,6 +82,7 @@ ndhu-course-rush/
 │   │   ├── action_pins.py
 │   │   ├── adr_links.py
 │   │   ├── agent_env.py
+│   │   ├── agent_identity.py
 │   │   ├── agent_permissions.py
 │   │   ├── agents_md.py
 │   │   ├── bash_guard.py
@@ -88,7 +91,10 @@ ndhu-course-rush/
 │   │   ├── debt.py
 │   │   ├── dod.py
 │   │   ├── framework_install.py
+│   │   ├── fw_log.py
+│   │   ├── fw_run.py
 │   │   ├── gitleaks-base.toml
+│   │   ├── gitrun.py
 │   │   ├── habits.py
 │   │   ├── injection_corpus.py
 │   │   ├── messages.py
@@ -104,9 +110,13 @@ ndhu-course-rush/
 │   │   ├── roadmap.py
 │   │   ├── rule_registry.py
 │   │   ├── scale.py
+│   │   ├── secret_env.py
 │   │   ├── secret_rules.py
 │   │   ├── test_select.py
+│   │   ├── toml_mini.py
+│   │   ├── transcripts.py
 │   │   ├── tree_annotations.py
+│   │   ├── versioning.py
 │   │   └── work_scope.py
 │   ├── retired/
 │   │   └── AGENTS.v3.6.0.md
@@ -203,9 +213,6 @@ ndhu-course-rush/
 │   ├── architecture/                       # [系統架構與資料模型]
 │   │   ├── ARCHITECTURE.md                 # 系統架構總覽 (手動) 與自動報告索引
 │   │   └── PROJECT_TREE.md                 # 完整檔案結構樹 (自動產生)
-│   ├── history/
-│   │   ├── 2026-12-23-0226-Antigravity.md
-│   │   └── INDEX.md
 │   ├── known-issues/                       # [已知問題庫] 一問題一檔案
 │   │   ├── 001-aspnet-postback-race-condition.md
 │   │   ├── 002-teaching-eval-modal-dismissal.md
